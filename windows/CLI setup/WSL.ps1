@@ -31,13 +31,12 @@ If ($Admin)
     $Distros = 
       @(
         [PSCustomObject]@{Name='Ubuntu'; ID='Ubuntu'}
-        #[PSCustomObject]@{Name='Debian GNU/Linux'; ID='Debian'}
-        #[PSCustomObject]@{Name='Kali Linux Rolling'; ID='kali-linux'}
-        #[PSCustomObject]@{Name='Ubuntu 24.04 LTS'; ID='Ubuntu-24.04'}
-        #[PSCustomObject]@{Name='Fedora Linux 42'; ID='FedoraLinux-42'}
-        #[PSCustomObject]@{Name='AlmaLinux OS Kitten 10'; ID='AlmaLinux-Kitten-10'}
-        #[PSCustomObject]@{Name='Arch Linux'; ID='archlinux'}   
-        #[PSCustomObject]@{Name='Oracle Linux 9.1'; ID='OracleLinux_9_1'}
+        [PSCustomObject]@{Name='Debian GNU/Linux'; ID='Debian'}
+        [PSCustomObject]@{Name='Kali Linux Rolling'; ID='kali-linux'}
+        [PSCustomObject]@{Name='Ubuntu 26.04 LTS'; ID='Ubuntu-26.04'}
+        [PSCustomObject]@{Name='Fedora Linux 45'; ID='FedoraLinux-45'}
+        [PSCustomObject]@{Name='AzureLinux 4'; ID='AzureLinux-4'}
+        [PSCustomObject]@{Name='Arch Linux'; ID='archlinux'}
       )
 
     foreach ( $Dist in $Distros ) { wsl --install --no-launch -d $Dist.ID } 
