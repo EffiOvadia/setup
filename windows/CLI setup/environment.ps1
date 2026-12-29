@@ -1,11 +1,17 @@
+# Set the dimensions of the gVIM window
+$target = if ($Admin) { [System.EnvironmentVariableTarget]::Machine } else { [System.EnvironmentVariableTarget]::User }
+if ([System.Environment]::GetEnvironmentVariable('VI_DIMENSIONS', $target) -eq $null) 
+  {[System.Environment]::SetEnvironmentVariable('VI_DIMENSIONS', "205,34", $target)}
 
-# Set the dimensions of the console window
-if ([System.Environment]::GetEnvironmentVariable('VI_DIMENSIONS') -eq $null) 
+#==========================================================================
+
+# Add adb-fastboot platform-tools to the PATH if the directory exists
+$adbPath = "$HOME\adb-fastboot\platform-tools"
+
+if ([System.IO.Directory]::Exists($adbPath)) 
   {
-    if ($Admin) 
-      {[System.Environment]::SetEnvironmentVariable('VI_DIMENSIONS', "205,34", [System.EnvironmentVariableTarget]::Machine)} else 
-        {[System.Environment]::SetEnvironmentVariable('VI_DIMENSIONS', "205,34", [System.EnvironmentVariableTarget]::User)}
-  }
+    $target = if ($Admin) { [System.EnvironmentVariableTarget]::Machine } else { [System.EnvironmentVariableTarget]::User }
+    $currentPath = [System.Environment]::GetEnvironmentVariable('PATH', $target)
 
-# Display the stored value of the variable
-[System.Environment]::GetEnvironmentVariable('VI_DIMENSIONS')
+    if ($currentPath -notlike "*$adbPath*") {[System.Environment]::SetEnvironmentVariable('PATH', "$adbPath;$currentPath", $target)}
+  }
